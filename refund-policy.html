@@ -28,6 +28,11 @@
   .legal-hero .brand{font-family:var(--serif);font-weight:700;color:var(--gold-light);font-size:17px;letter-spacing:0.5px;margin-bottom:12px;}
   .legal-hero h1{font-family:var(--serif);font-weight:700;font-size:38px;margin-bottom:10px;}
   .legal-hero .updated{font-size:13px;color:var(--muted);}
+  /* Slim sticky bar - same as Support header; page content scrolls underneath it */
+  .legal-bar{display:flex;align-items:center;justify-content:flex-start;position:sticky;top:0;z-index:40;min-height:59px;background:rgba(12,13,16,0.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,162,39,0.18);padding:10px max(32px,calc((100% - 1120px)/2 + 32px));}
+  .legal-bar .brand-logo{display:block;height:38px;width:auto;max-width:none;}
+  .legal-bar .brand-logo-link{display:block;line-height:0;cursor:pointer;}
+  @media(max-width:520px){.legal-bar{padding-left:22px;padding-right:22px;}}
   .legal-body{max-width:760px;margin:0 auto;padding:44px 24px 90px;}
   .back-link{display:inline-block;font-size:13.5px;color:var(--muted-dark);margin-bottom:28px;text-decoration:none;}
   .back-link:hover{color:var(--teal);}
@@ -44,9 +49,9 @@
 </style>
 </head>
 <body>
+<div class="legal-bar"><a class="brand-logo-link" href="index.html" aria-label="Beyond Pages - Back to Home"><img class="brand-logo" src="assets/beyondpages-logo-transparent.png" alt="Beyond Pages" width="49" height="38"></a></div>
 
 <div class="legal-hero">
-  <div class="brand">Beyond Pages</div>
   <h1>Refund Policy</h1>
   <div class="updated">Last updated: October 2026</div>
 </div>
