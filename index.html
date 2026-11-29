@@ -2672,6 +2672,15 @@
       display:block; flex:0 0 auto; margin:0 0 0 22px; white-space:nowrap;
     }
   }
+  /* Cookie drawer: title, divider and pill buttons (mobile/tablet drawer only; desktop bar unchanged) */
+  .bp-consent-title,.bp-consent-divider{display:none;}
+  @media(max-width:899px){
+    .bp-consent-title{display:block;font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.2;text-align:center;color:var(--ink);margin:0 0 12px;}
+    .bp-consent-divider{display:block;height:1px;background:rgba(201,162,39,.35);margin:0 0 16px;}
+    .bp-btn{border-radius:9999px;}
+    .bp-btn-accept{background:#d4af37;}
+    .bp-btn-deny{background:transparent;border-width:1px;}
+  }
 </style>
 
 <div id="bpConsentOverlay" class="bp-init-hidden">
@@ -2680,6 +2689,8 @@
       <button class="bp-consent-close" aria-label="Close" onclick="bpSetConsent('closed')">&times;</button>
     </div>
     <div class="bp-consent-body">
+      <h2 class="bp-consent-title">Select your cookie preferences</h2>
+      <div class="bp-consent-divider" aria-hidden="true"></div>
       <p>
         We use cookies to enhance your experience on the Beyond Pages store,
         analyse site usage and personalise content. By clicking Accept or
