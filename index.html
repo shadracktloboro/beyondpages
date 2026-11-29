@@ -2672,11 +2672,18 @@
       display:block; flex:0 0 auto; margin:0 0 0 22px; white-space:nowrap;
     }
   }
-  /* Cookie drawer: title, divider and pill buttons (mobile/tablet drawer only; desktop bar unchanged) */
+  /* Cookie drawer: title, divider and pill buttons (drawer on phones/tablets, bar on desktop) */
   .bp-consent-title,.bp-consent-divider{display:none;}
   @media(max-width:899px){
     .bp-consent-title{display:block;font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.2;text-align:center;color:var(--ink);margin:0 0 12px;}
     .bp-consent-divider{display:block;height:1px;background:rgba(201,162,39,.35);margin:0 0 16px;}
+    .bp-btn{border-radius:9999px;}
+    .bp-btn-accept{background:#d4af37;}
+    .bp-btn-deny{background:transparent;border-width:1px;}
+  }
+  @media(min-width:900px){
+    .bp-consent-text{flex:1 1 auto;min-width:0;}
+    .bp-consent-title{display:block;font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.2;text-align:left;color:var(--ink);margin:0 0 8px;}
     .bp-btn{border-radius:9999px;}
     .bp-btn-accept{background:#d4af37;}
     .bp-btn-deny{background:transparent;border-width:1px;}
@@ -2689,15 +2696,17 @@
       <button class="bp-consent-close" aria-label="Close" onclick="bpSetConsent('closed')">&times;</button>
     </div>
     <div class="bp-consent-body">
-      <h2 class="bp-consent-title">Select your cookie preferences</h2>
-      <div class="bp-consent-divider" aria-hidden="true"></div>
-      <p>
-        We use cookies to enhance your experience on the Beyond Pages store,
-        analyse site usage and personalise content. By clicking Accept or
-        continuing to use this website, you consent to the use of cookies
-        in accordance with our
-        <a class="bp-policy-link" onclick="bpDownloadPrivacyPolicy()">Privacy Policy</a>.
-      </p>
+      <div class="bp-consent-text">
+        <h2 class="bp-consent-title">Select your cookie preferences</h2>
+        <div class="bp-consent-divider" aria-hidden="true"></div>
+        <p>
+          We use cookies to enhance your experience on the Beyond Pages store,
+          analyse site usage and personalise content. By clicking Accept or
+          continuing to use this website, you consent to the use of cookies
+          in accordance with our
+          <a class="bp-policy-link" onclick="bpDownloadPrivacyPolicy()">Privacy Policy</a>.
+        </p>
+      </div>
       <button class="bp-btn bp-btn-accept" onclick="bpSetConsent('accepted')">Accept</button>
       <button class="bp-btn bp-btn-deny" onclick="bpSetConsent('denied')">Deny</button>
       <div class="bp-prefs-row">
