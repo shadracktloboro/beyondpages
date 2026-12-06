@@ -931,7 +931,6 @@
     background-image:
       radial-gradient(circle at 15% 20%,rgba(201,162,39,.065),transparent 48%),
       radial-gradient(circle at 88% 82%,rgba(44,80,73,.22),transparent 52%);
-    border-top:1px solid rgba(201,162,39,.10);
     border-bottom:1px solid rgba(201,162,39,.10);
   }
   .newsletter-inner{max-width:620px;}
@@ -1026,16 +1025,16 @@
   .mobile-nav-list li.nav-support-li a,
   .nav-cta{border-radius:8px;}
 
-  /* ---------- SUBSCRIBE BANNER — DESKTOP & LAPTOP ONLY (min-width:1024px) ----------
+  /* ---------- SUBSCRIBE BANNER — DESKTOP & LAPTOP ONLY (min-width:768px) ----------
      Text + form on the left, dark-wood book-stack photo on the right.
      Everything below sits inside the media query, so tablet and mobile keep their current styles. */
-  @media(min-width:1024px),(hover:hover) and (pointer:fine) and (min-width:760px){
+  @media(min-width:768px){
     .newsletter{
       display:flex;align-items:center;text-align:left;
       min-height:clamp(380px,31vw,480px);
       padding:72px 32px 72px max(32px,calc((100% - 1120px)/2 + 32px));
       background-color:#080808;
-      background-image:url("assets/newsletter-books-bg.webp");
+      background-image:url("assets/newsletter-banner-bg.webp");
       background-repeat:no-repeat;
       background-position:right center;
       background-size:auto 100%;
@@ -1087,9 +1086,9 @@
     .newsletter .newsletter-note svg{width:15px;height:15px;stroke:rgba(245,241,232,.55);}
   }
 
-  /* Zoomed-in / narrower desktop & laptop windows (mouse devices only, 760-1023px wide):
-     same banner layout, compacted so the text never runs over the books. Phones and tablets (touch) are not affected. */
-  @media(hover:hover) and (pointer:fine) and (min-width:760px) and (max-width:1023px){
+  /* Zoomed-in / narrower desktop & laptop windows (768-1023px wide):
+     same banner layout, compacted so the text never runs over the books. Phones (under 768px) are not affected. */
+  @media(min-width:768px) and (max-width:1023px){
     .newsletter{min-height:360px;padding:44px 24px 44px 32px;}
     .newsletter .newsletter-inner{max-width:min(540px,calc(100vw - 372px));}
     .newsletter h2{font-size:clamp(32px,4.6vw,42px);margin-bottom:14px;}
