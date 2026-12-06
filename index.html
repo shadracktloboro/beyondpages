@@ -1025,6 +1025,68 @@
   .book-add-btn,.btn-dark,
   .mobile-nav-list li.nav-support-li a,
   .nav-cta{border-radius:8px;}
+
+  /* ---------- SUBSCRIBE BANNER — DESKTOP & LAPTOP ONLY (min-width:1024px) ----------
+     Text + form on the left, dark-wood book-stack photo on the right.
+     Everything below sits inside the media query, so tablet and mobile keep their current styles. */
+  @media(min-width:1024px){
+    .newsletter{
+      display:flex;align-items:center;text-align:left;
+      min-height:clamp(380px,31vw,480px);
+      padding:72px 32px 72px max(32px,calc((100% - 1120px)/2 + 32px));
+      background-color:#080808;
+      background-image:url("assets/newsletter-books-bg.webp");
+      background-repeat:no-repeat;
+      background-position:right center;
+      background-size:auto 100%;
+    }
+    .newsletter .newsletter-inner{width:100%;max-width:min(540px,50vw);margin:0;}
+    .newsletter .newsletter-divider{display:none;}
+    .newsletter h2{
+      font-size:clamp(46px,4.2vw,64px);line-height:1.05;
+      letter-spacing:0;margin-bottom:18px;
+    }
+    .newsletter p{
+      max-width:none;margin:0 0 30px;
+      font-size:clamp(17px,1.3vw,20px);line-height:1.55;
+      color:rgba(245,241,232,.78);
+    }
+
+    /* One unified bar: email field + gold button inside */
+    .newsletter .newsletter-form{
+      flex-direction:row;align-items:center;gap:8px;
+      max-width:none;margin:0;padding:7px;
+      background:rgba(18,16,14,.78);
+      border:1px solid rgba(245,241,232,.22);border-radius:10px;
+      transition:border-color .2s ease,box-shadow .2s ease;
+    }
+    .newsletter .newsletter-form:focus-within{
+      border-color:rgba(227,197,101,.7);box-shadow:0 0 0 3px rgba(201,162,39,.12);
+    }
+    .newsletter .newsletter-form-row{flex:1;min-width:0;}
+    .newsletter .newsletter-form input[type="email"],
+    .newsletter .newsletter-form input[type="email"]:focus{
+      min-height:50px;padding:0 14px;
+      background:transparent;color:var(--cream);
+      border:none;border-radius:6px;box-shadow:none;
+      font-size:16px;
+    }
+    .newsletter .newsletter-form input[type="email"]::placeholder{color:rgba(245,241,232,.5);}
+    .newsletter .newsletter-form button{
+      position:static;flex:none;
+      width:auto;height:50px;min-height:0;padding:0 28px;
+      border-radius:8px;box-shadow:none;
+      font-size:14px;letter-spacing:1px;
+    }
+    .newsletter .newsletter-form button:hover{box-shadow:0 6px 18px rgba(201,162,39,.22);}
+
+    .newsletter .newsletter-note{
+      justify-content:flex-start;margin-top:16px;
+      font-size:14px;color:rgba(245,241,232,.55);
+    }
+    .newsletter .newsletter-note svg{width:15px;height:15px;stroke:rgba(245,241,232,.55);}
+  }
+
 </style>
 
 <!-- Entity SEO: Schema.org structured data (JSON-LD) — Person/Organization/WebSite entity graph -->
