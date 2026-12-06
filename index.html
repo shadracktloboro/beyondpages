@@ -1029,7 +1029,7 @@
   /* ---------- SUBSCRIBE BANNER — DESKTOP & LAPTOP ONLY (min-width:1024px) ----------
      Text + form on the left, dark-wood book-stack photo on the right.
      Everything below sits inside the media query, so tablet and mobile keep their current styles. */
-  @media(min-width:1024px){
+  @media(min-width:1024px),(hover:hover) and (pointer:fine) and (min-width:760px){
     .newsletter{
       display:flex;align-items:center;text-align:left;
       min-height:clamp(380px,31vw,480px);
@@ -1085,6 +1085,20 @@
       font-size:14px;color:rgba(245,241,232,.55);
     }
     .newsletter .newsletter-note svg{width:15px;height:15px;stroke:rgba(245,241,232,.55);}
+  }
+
+  /* Zoomed-in / narrower desktop & laptop windows (mouse devices only, 760-1023px wide):
+     same banner layout, compacted so the text never runs over the books. Phones and tablets (touch) are not affected. */
+  @media(hover:hover) and (pointer:fine) and (min-width:760px) and (max-width:1023px){
+    .newsletter{min-height:360px;padding:44px 24px 44px 32px;}
+    .newsletter .newsletter-inner{max-width:min(540px,calc(100vw - 372px));}
+    .newsletter h2{font-size:clamp(32px,4.6vw,42px);margin-bottom:14px;}
+    .newsletter p{font-size:15px;margin-bottom:22px;}
+    .newsletter .newsletter-form{padding:6px;}
+    .newsletter .newsletter-form input[type="email"],
+    .newsletter .newsletter-form input[type="email"]:focus{min-height:46px;font-size:15px;}
+    .newsletter .newsletter-form button{height:46px;padding:0 20px;font-size:13px;}
+    .newsletter .newsletter-note{margin-top:12px;font-size:13px;}
   }
 
 </style>
