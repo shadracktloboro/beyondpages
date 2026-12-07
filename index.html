@@ -1100,6 +1100,23 @@
     .newsletter .newsletter-note{margin-top:12px;font-size:13px;}
   }
 
+  /* Browser zoom on desktop & laptop (mouse devices only, under 768px wide):
+     keeps the dark-wood book banner instead of dropping to the plain section.
+     Touch phones/tablets do not match (hover:hover + pointer:fine), so real mobile is unchanged. */
+  @media(hover:hover) and (pointer:fine) and (max-width:767px){
+    .newsletter{
+      padding-bottom:calc(var(--nl-img-h) + 28px);
+      --nl-img-h:clamp(200px,48vw,300px);
+      background-color:#080808;
+      background-image:
+        linear-gradient(to bottom,#080808 0,#080808 calc(100% - var(--nl-img-h)),rgba(8,8,8,0) calc(100% - var(--nl-img-h) + 70px)),
+        url("assets/newsletter-banner-bg.webp");
+      background-repeat:no-repeat;
+      background-position:0 0,right bottom;
+      background-size:100% 100%,auto var(--nl-img-h);
+    }
+  }
+
 </style>
 
 <!-- Entity SEO: Schema.org structured data (JSON-LD) — Person/Organization/WebSite entity graph -->
