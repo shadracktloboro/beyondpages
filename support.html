@@ -58,6 +58,8 @@
   .back-link span{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:13.5px;font-weight:500;letter-spacing:.2px;}
   .back-link{height:auto;padding:6px 16px 6px 14px;line-height:1.2;margin-top:-4px;margin-bottom:-4px;}
   .back-link span{font-size:13px;font-weight:500;line-height:1.2;}
+  /* Back arrow scaled to sit within the text height; stroke compensated so it keeps the same bold line weight. Layout box unchanged. */
+  .back-link .back-chevron{transform:translateY(-1px) scale(.6);transform-origin:50% 50%;stroke-width:3.3;}
   .section-label{font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:10px;}
   .support{background:var(--cream);padding:34px 32px 100px;text-align:center;scroll-margin-top:64px;}
   .support-inner{max-width:640px;margin:0 auto;}
@@ -135,6 +137,9 @@
     .support-inner .support-lede{margin-left:0;margin-right:0;}
     .support-inner .support-growth{margin-left:0;margin-right:0;}
     .support-inner > .support-panel{grid-column:2;grid-row:1 / span 6;margin:0;position:sticky;top:30px;}
+    /* one extra line in the left column (privacy note): add a row so "Fuel Our Growth" stays beside the box */
+    .support-inner{grid-template-rows:repeat(6,auto) 1fr;}
+    .support-inner > .support-panel{grid-row:1 / span 7;}
   }
 
   .page-foot{background:var(--ink);color:rgba(245,241,232,.55);text-align:center;font-size:12.5px;padding:26px 24px;}
@@ -155,6 +160,7 @@
     <h2>Support the Mission, Propel the Movement</h2>
     <p class="support-lede">Beyond Pages is dedicated to empowering readers, leaders, and creators through impactful books, conversations, and content. Your support helps us sustain and expand our initiatives.</p>
     <p class="support-lede">For those moved to contribute directly, we've made it simple. Every gesture, big or small, keeps this work sustainable. Thank you for your continued belief.</p>
+    <p class="support-lede">Everything you share is treated privately and isn't passed on to outside partners or third parties.</p>
 
     <div class="support-panel">
       <h3>Choose Your Contribution</h3>
@@ -177,7 +183,7 @@
         Give with PayPal
       </a>
       <a class="support-pay card" id="supportCard" href="#" role="button" aria-expanded="false" aria-controls="supportCardForm">
-        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="1" y="3.8" width="22" height="16.4" rx="3.2" fill="#2b2d32" stroke="none"></rect><rect x="1" y="7.4" width="22" height="3.5" fill="#c9ccd1" stroke="none"></rect><rect x="3.8" y="15" width="6" height="1.5" rx="0.75" fill="#c9ccd1" stroke="none"></rect><rect x="15.6" y="13.9" width="4.6" height="3.7" rx="0.9" fill="#c9ccd1" stroke="none"></rect><path d="M15.6 15.75h4.6M17.9 13.9v3.7" fill="none" stroke="#2b2d32" stroke-width="0.45" stroke-linecap="round" opacity="0.55"></path></svg>
         Pay with Card
       </a>
       <div id="supportCardForm" class="support-card-form" hidden></div>

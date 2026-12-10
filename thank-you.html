@@ -38,6 +38,8 @@
   a.back:hover{border-color:#d4af37;}
   a.back .back-chevron{margin-right:8px;}
   a.back span{position:static;width:auto;height:auto;overflow:visible;clip:auto;font-size:13px;font-weight:500;line-height:1.2;}
+  /* Back arrow scaled to sit within the text height; stroke compensated so it keeps the same bold line weight. Layout box unchanged. */
+  a.back .back-chevron{transform:translateY(-1px) scale(.6);transform-origin:50% 50%;stroke-width:3.3;}
 </style>
 </head>
 <body>
